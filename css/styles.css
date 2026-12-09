@@ -344,7 +344,7 @@ h2 {
   background: var(--surface);
 }
 
-.tech-group:nth-child(n + 5) {
+.tech-group:last-child {
   grid-column: 1 / -1;
 }
 

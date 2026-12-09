@@ -66,6 +66,6 @@ python -m http.server 8000
 
 - LinkedIn: [montserrat-porras](https://www.linkedin.com/in/montserrat-porras-493411218/)
 - GitHub: [@montseporras](https://github.com/montseporras)
-- Email: montseporrasss4@gmail.com
+- Email: montseporrasss@gmail.com
 
 © 2026 Montserrat Porras. All rights reserved.

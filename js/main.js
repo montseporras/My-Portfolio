@@ -2,49 +2,52 @@
   const header = document.querySelector(".site-header");
   const navLinks = document.querySelectorAll(".nav-link");
   const revealElements = document.querySelectorAll("[data-reveal]");
-  const techCards = document.querySelectorAll(".tech-card");
-  const languageMenu = document.querySelector(".language-menu");
-  const languageButton = document.querySelector("#languageButton");
-  const languageLabel = document.querySelector("#languageLabel");
-  const languageFlag = document.querySelector("#languageFlag");
   const languageOptions = document.querySelectorAll("[data-lang]");
 
   const translations = {
     en: {
-      flag: "flag-us",
-      label: "EN",
       pageTitle: "Montserrat Porras | Portfolio",
       navAbout: "About",
       navTechnologies: "Technologies",
       navPortfolio: "Portfolio",
       navContact: "Contact",
       brandName: "Montserrat Porras",
-      heroEyebrow: "Software Engineering Student & Web Developer",
+      heroEyebrow: "Systems Analyst & Web Developer",
       heroTitle: "Montserrat Porras",
       heroText: "I build thoughtful digital experiences with clean interfaces, reliable code, and a strong focus on turning ideas into useful products.",
       downloadResume: "Download Resume",
       viewProjects: "View Projects",
       aboutKicker: "About me",
-      aboutTitle: "Focused on useful, polished and scalable web solutions.",
-      aboutText: "I am a Software Engineering student and web developer from Argentina. I enjoy combining technical thinking with visual care to create responsive websites, practical workflows, and digital experiences that feel clear, modern, and easy to use.",
-      factFrontend: "Frontend development",
-      factBackend: "Backend foundations",
-      factData: "Data-driven projects",
+      aboutTitle: "Systems analyst automating with AI, heading into cybersecurity.",
+      aboutText: "I am a systems analyst and web developer from Argentina. I focus on automating tasks and processes with AI, so that repetitive work takes less time. My goal is to specialize in cybersecurity and build solutions that are not only useful, but also secure.",
+      factFrontend: "Web development",
+      factBackend: "Automation with AI",
+      factData: "Goal: cybersecurity",
       techKicker: "Technology stack",
       techTitle: "Tools I use to build digital products.",
-      techText: "Organized by area, with a consistent visual system ready to grow.",
+      techText: "What I work with, from interface to database.",
       groupLanguages: "Programming Languages",
       groupOther: "Other Technologies",
-      techCybersecurity: "Cybersecurity",
-      techAI: "AI",
+      groupAI: "AI tools",
+      groupDatabase: "Database",
       portfolioKicker: "Portfolio",
       portfolioTitle: "Selected projects.",
       portfolioText: "A growing collection of practical web projects and product experiences.",
-      projectType: "Online ordering website",
-      projectName: "El Pana Arepas",
-      projectDescription: "Online ordering website for a local arepas business, featuring product customization, real-time price calculation, and automatic order submission via WhatsApp.",
-      viewProject: "View Project",
-      githubSoon: "GitHub soon",
+      projectType: "Full-stack ordering app",
+      projectName: "El Pana",
+      projectDescription: "Full-stack ordering app for a food business: catalog, cart, delivery cost by neighborhood or distance on a map, orders sent via WhatsApp, and an admin panel to manage products and orders.",
+      project2Type: "Full-stack web directory",
+      project2Description: "Directory of local shops and services in Córdoba, with typo-tolerant search, a geolocated map and news. Includes a portal for business owners and an admin panel.",
+      project3Type: "Website + custom CMS",
+      project3Description: "Website for a coaching brand with a custom CMS: the owner manages services, downloadable resources, FAQ, media and SEO from an admin panel, without touching code.",
+      project4Type: "Management system",
+      inDev: "In development",
+      dateVitto: "Dec 2026",
+      dateFS: "Jun 2026",
+      datePana: "Dec 2025",
+      project4Description: "Management system for an industrial machine shop: quotes, work orders and actual vs. planned cost tracking. Modular architecture, automated tests and development assisted by AI agents (Claude Code).",
+      project5Type: "Loyalty platform",
+      project5Description: "Loyalty platform for La Vitto restaurant: purchases earn points, with levels, monthly missions and reward redemption, and separate panels for customers, cashiers and admins. Team project at UTN FRC.",
       contactKicker: "Contact",
       contactTitle: "Let's turn ideas into impact.",
       contactText: "I do not just build IT solutions; I craft experiences that matter. From Argentina, I collaborate across borders, transforming challenges into meaningful digital work.",
@@ -53,85 +56,101 @@
       footerRights: "© 2026 Montserrat Porras. All rights reserved."
     },
     es: {
-      flag: "flag-ar",
-      label: "ES",
       pageTitle: "Montserrat Porras | Portafolio",
-      navAbout: "Sobre mi",
-      navTechnologies: "Tecnologias",
+      navAbout: "Sobre mí",
+      navTechnologies: "Tecnologías",
       navPortfolio: "Portafolio",
       navContact: "Contacto",
       brandName: "Montserrat Porras",
-      heroEyebrow: "Estudiante de Ingenieria en Software & Desarrolladora Web",
+      heroEyebrow: "Analista en Sistemas & Desarrolladora Web",
       heroTitle: "Montserrat Porras",
-      heroText: "Construyo experiencias digitales cuidadas, con interfaces limpias, codigo confiable y foco en transformar ideas en productos utiles.",
+      heroText: "Construyo experiencias digitales cuidadas, con interfaces limpias, código confiable y foco en transformar ideas en productos útiles.",
       downloadResume: "Descargar CV",
       viewProjects: "Ver proyectos",
-      aboutKicker: "Sobre mi",
-      aboutTitle: "Enfocada en soluciones web utiles, prolijas y escalables.",
-      aboutText: "Soy estudiante de Ingenieria en Software y desarrolladora web de Argentina. Me gusta combinar pensamiento tecnico con criterio visual para crear sitios responsive, flujos practicos y experiencias digitales claras, modernas y faciles de usar.",
-      factFrontend: "Desarrollo frontend",
-      factBackend: "Bases de backend",
-      factData: "Proyectos con datos",
-      techKicker: "Stack tecnologico",
+      aboutKicker: "Sobre mí",
+      aboutTitle: "Analista en sistemas: automatizo con IA y apunto a la ciberseguridad.",
+      aboutText: "Soy analista en sistemas y desarrolladora web de Argentina. Me enfoco en automatizar tareas y procesos usando IA, para que el trabajo repetitivo lleve menos tiempo. Mi objetivo es especializarme en ciberseguridad y crear soluciones que no solo sean útiles, sino también seguras.",
+      factFrontend: "Desarrollo web",
+      factBackend: "Automatización con IA",
+      factData: "Objetivo: ciberseguridad",
+      techKicker: "Stack tecnológico",
       techTitle: "Herramientas que uso para crear productos digitales.",
-      techText: "Organizadas por area, con un sistema visual consistente y listo para crecer.",
-      groupLanguages: "Lenguajes de programacion",
-      groupOther: "Otras tecnologias",
-      techCybersecurity: "Ciberseguridad",
-      techAI: "IA",
+      techText: "Con lo que trabajo, desde la interfaz hasta la base de datos.",
+      groupLanguages: "Lenguajes de programación",
+      groupOther: "Otras tecnologías",
+      groupAI: "Herramientas de IA",
+      groupDatabase: "Bases de datos",
       portfolioKicker: "Portafolio",
       portfolioTitle: "Proyectos seleccionados.",
-      portfolioText: "Una coleccion en crecimiento de proyectos web practicos y experiencias digitales.",
-      projectType: "Sitio de pedidos online",
-      projectName: "El Pana Arepas",
-      projectDescription: "Sitio de pedidos online para un negocio local de arepas, con personalizacion de productos, calculo de precio en tiempo real y envio automatico por WhatsApp.",
-      viewProject: "Ver proyecto",
-      githubSoon: "GitHub pronto",
+      portfolioText: "Una colección en crecimiento de proyectos web prácticos y experiencias digitales.",
+      projectType: "Aplicación full-stack de pedidos",
+      projectName: "El Pana",
+      projectDescription: "Aplicación full-stack de pedidos para un negocio de comida: catálogo, carrito, envío calculado por barrio o distancia en un mapa, pedido por WhatsApp y panel de administración para gestionar productos y pedidos.",
+      project2Type: "Directorio web full-stack",
+      project2Description: "Directorio de comercios y servicios locales de Córdoba, con búsqueda tolerante a errores de tipeo, mapa geolocalizado y novedades. Incluye portal para dueños de negocio y panel administrativo.",
+      project3Type: "Sitio web + CMS a medida",
+      project3Description: "Sitio web para una marca de coaching con CMS a medida: la clienta gestiona servicios, recursos descargables, preguntas frecuentes, medios y SEO desde un panel, sin tocar código.",
+      project4Type: "Sistema de gestión",
+      inDev: "En desarrollo",
+      dateVitto: "Dic 2026",
+      dateFS: "Jun 2026",
+      datePana: "Dic 2025",
+      project4Description: "Sistema de gestión para una tornería industrial: cotizaciones, órdenes de trabajo y control de costos reales vs. planificados. Arquitectura modular, tests automatizados y desarrollo asistido por agentes de IA (Claude Code).",
+      project5Type: "Plataforma de fidelización",
+      project5Description: "Plataforma de fidelización para La Vitto Comidas y Café: los consumos suman puntos, con niveles, misiones mensuales y canje de recompensas, y paneles para clientes, cajeros y administradores. Proyecto en equipo de la UTN FRC.",
       contactKicker: "Contacto",
       contactTitle: "Convirtamos ideas en impacto.",
-      contactText: "No solo desarrollo soluciones IT; creo experiencias que importan. Desde Argentina, colaboro sin fronteras para transformar desafios en trabajo digital con sentido.",
+      contactText: "No solo desarrollo soluciones IT; creo experiencias que importan. Desde Argentina, colaboro sin fronteras para transformar desafíos en trabajo digital con sentido.",
       emailMe: "Escribime",
       linkedin: "LinkedIn",
       footerRights: "© 2026 Montserrat Porras. Todos los derechos reservados."
     },
     pt: {
-      flag: "flag-br",
-      label: "PT",
-      pageTitle: "Montserrat Porras | Portfolio",
+      pageTitle: "Montserrat Porras | Portfólio",
       navAbout: "Sobre mim",
       navTechnologies: "Tecnologias",
-      navPortfolio: "Portfolio",
+      navPortfolio: "Portfólio",
       navContact: "Contato",
       brandName: "Montserrat Porras",
-      heroEyebrow: "Estudante de Engenharia de Software & Desenvolvedora Web",
+      heroEyebrow: "Analista de Sistemas & Desenvolvedora Web",
       heroTitle: "Montserrat Porras",
-      heroText: "Crio experiencias digitais cuidadosas, com interfaces limpas, codigo confiavel e foco em transformar ideias em produtos uteis.",
-      downloadResume: "Baixar curriculo",
+      heroText: "Crio experiências digitais cuidadosas, com interfaces limpas, código confiável e foco em transformar ideias em produtos úteis.",
+      downloadResume: "Baixar currículo",
       viewProjects: "Ver projetos",
       aboutKicker: "Sobre mim",
-      aboutTitle: "Focada em solucoes web uteis, refinadas e escalaveis.",
-      aboutText: "Sou estudante de Engenharia de Software e desenvolvedora web da Argentina. Gosto de combinar pensamento tecnico com cuidado visual para criar sites responsivos, fluxos praticos e experiencias digitais claras, modernas e faceis de usar.",
-      factFrontend: "Desenvolvimento frontend",
-      factBackend: "Bases de backend",
-      factData: "Projetos com dados",
-      techKicker: "Stack tecnologico",
+      aboutTitle: "Analista de sistemas: automatizo com IA e miro a cibersegurança.",
+      aboutText: "Sou analista de sistemas e desenvolvedora web da Argentina. Meu foco é automatizar tarefas e processos usando IA, para que o trabalho repetitivo leve menos tempo. Meu objetivo é me especializar em cibersegurança e criar soluções que não sejam apenas úteis, mas também seguras.",
+      factFrontend: "Desenvolvimento web",
+      factBackend: "Automação com IA",
+      factData: "Objetivo: cibersegurança",
+      techKicker: "Stack tecnológico",
       techTitle: "Ferramentas que uso para criar produtos digitais.",
-      techText: "Organizadas por area, com um sistema visual consistente e pronto para crescer.",
-      groupLanguages: "Linguagens de programacao",
+      techText: "Com o que trabalho, da interface ao banco de dados.",
+      groupLanguages: "Linguagens de programação",
       groupOther: "Outras tecnologias",
-      techCybersecurity: "Ciberseguranca",
-      techAI: "IA",
-      portfolioKicker: "Portfolio",
+      groupAI: "Ferramentas de IA",
+      groupDatabase: "Bancos de dados",
+      portfolioKicker: "Portfólio",
       portfolioTitle: "Projetos selecionados.",
-      portfolioText: "Uma colecao em crescimento de projetos web praticos e experiencias digitais.",
-      projectType: "Site de pedidos online",
-      projectName: "El Pana Arepas",
-      projectDescription: "Site de pedidos online para um negocio local de arepas, com personalizacao de produtos, calculo de preco em tempo real e envio automatico pelo WhatsApp.",
-      viewProject: "Ver projeto",
-      githubSoon: "GitHub em breve",
+      portfolioText: "Uma coleção em crescimento de projetos web práticos e experiências digitais.",
+      projectType: "Aplicação full-stack de pedidos",
+      projectName: "El Pana",
+      projectDescription: "Aplicação full-stack de pedidos para um negócio de comida: catálogo, carrinho, frete calculado por bairro ou distância em um mapa, pedido pelo WhatsApp e painel de administração para gerenciar produtos e pedidos.",
+      project2Type: "Diretório web full-stack",
+      project2Description: "Diretório de comércios e serviços locais de Córdoba, com busca tolerante a erros de digitação, mapa geolocalizado e novidades. Inclui portal para donos de negócio e painel administrativo.",
+      project3Type: "Site + CMS sob medida",
+      project3Description: "Site para uma marca de coaching com CMS sob medida: a cliente gerencia serviços, recursos para download, perguntas frequentes, mídia e SEO em um painel, sem mexer em código.",
+      project4Type: "Sistema de gestão",
+      inDev: "Em desenvolvimento",
+      dateVitto: "Dez 2026",
+      dateFS: "Jun 2026",
+      datePana: "Dez 2025",
+      project4Description: "Sistema de gestão para uma retífica industrial: cotações, ordens de serviço e controle de custos reais vs. planejados. Arquitetura modular, testes automatizados e desenvolvimento assistido por agentes de IA (Claude Code).",
+      project5Type: "Plataforma de fidelidade",
+      project5Description: "Plataforma de fidelidade para o restaurante La Vitto: as compras geram pontos, com níveis, missões mensais e resgate de recompensas, e painéis para clientes, caixas e administradores. Projeto em equipe da UTN FRC.",
       contactKicker: "Contato",
       contactTitle: "Vamos transformar ideias em impacto.",
-      contactText: "Eu nao apenas desenvolvo solucoes de TI; crio experiencias que importam. Da Argentina, colaboro sem fronteiras para transformar desafios em trabalho digital significativo.",
+      contactText: "Eu não apenas desenvolvo soluções de TI; crio experiências que importam. Da Argentina, colaboro sem fronteiras para transformar desafios em trabalho digital significativo.",
       emailMe: "Enviar email",
       linkedin: "LinkedIn",
       footerRights: "© 2026 Montserrat Porras. Todos os direitos reservados."
@@ -147,8 +166,6 @@
 
     document.documentElement.lang = language;
     document.title = selected.pageTitle;
-    languageFlag.className = `language-flag ${selected.flag}`;
-    languageLabel.textContent = selected.label;
 
     document.querySelectorAll("[data-i18n]").forEach((element) => {
       const key = element.dataset.i18n;
@@ -165,31 +182,8 @@
   updateHeader();
   window.addEventListener("scroll", updateHeader, { passive: true });
 
-  languageButton?.addEventListener("click", () => {
-    const isOpen = languageMenu.classList.toggle("is-open");
-    languageButton.setAttribute("aria-expanded", String(isOpen));
-  });
-
   languageOptions.forEach((option) => {
-    option.addEventListener("click", () => {
-      applyLanguage(option.dataset.lang);
-      languageMenu.classList.remove("is-open");
-      languageButton.setAttribute("aria-expanded", "false");
-    });
-  });
-
-  document.addEventListener("click", (event) => {
-    if (!languageMenu?.contains(event.target)) {
-      languageMenu?.classList.remove("is-open");
-      languageButton?.setAttribute("aria-expanded", "false");
-    }
-  });
-
-  document.addEventListener("keydown", (event) => {
-    if (event.key === "Escape") {
-      languageMenu?.classList.remove("is-open");
-      languageButton?.setAttribute("aria-expanded", "false");
-    }
+    option.addEventListener("click", () => applyLanguage(option.dataset.lang));
   });
 
   const revealObserver = new IntersectionObserver(
@@ -203,10 +197,7 @@
     { rootMargin: "0px 0px -12% 0px", threshold: 0.12 }
   );
 
-  revealElements.forEach((element, index) => {
-    element.style.setProperty("--reveal-delay", `${Math.min(index * 60, 360)}ms`);
-    revealObserver.observe(element);
-  });
+  revealElements.forEach((element) => revealObserver.observe(element));
 
   const sectionObserver = new IntersectionObserver(
     (entries) => {
@@ -223,14 +214,6 @@
 
   document.querySelectorAll("main section[id]").forEach((section) => {
     sectionObserver.observe(section);
-  });
-
-  techCards.forEach((card) => {
-    card.addEventListener("pointermove", (event) => {
-      const rect = card.getBoundingClientRect();
-      card.style.setProperty("--pointer-x", `${event.clientX - rect.left}px`);
-      card.style.setProperty("--pointer-y", `${event.clientY - rect.top}px`);
-    });
   });
 
   applyLanguage(localStorage.getItem("portfolio-language") || "en");

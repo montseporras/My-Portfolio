@@ -3,18 +3,21 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="Professional portfolio of Montserrat Porras, Software Engineering student and web developer.">
+  <meta name="description" content="Professional portfolio of Montserrat Porras, systems analyst and web developer.">
   <title>Montserrat Porras | Portfolio</title>
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;700;800&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/devicon.min.css">
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
   <link rel="stylesheet" href="css/styles.css">
+  <script>document.documentElement.classList.add("js")</script>
   <link rel="icon" href="assets/logos/favicon.png" type="image/png">
 </head>
 <body>
+  <canvas class="code-rain" aria-hidden="true"></canvas>
+
   <header class="site-header" aria-label="Main navigation">
     <nav class="nav container">
       <a class="brand" href="#home" aria-label="Montserrat Porras home">
@@ -29,17 +32,10 @@
         <a class="nav-link" href="#contact" data-i18n="navContact">Contact</a>
       </div>
 
-      <div class="language-menu">
-        <button class="language-button" id="languageButton" type="button" aria-expanded="false" aria-controls="languageOptions">
-          <span class="language-flag flag-us" id="languageFlag" aria-hidden="true"></span>
-          <span id="languageLabel">EN</span>
-          <i class="fa-solid fa-chevron-down" aria-hidden="true"></i>
-        </button>
-        <div class="language-options" id="languageOptions" role="menu" aria-label="Select language">
-          <button type="button" role="menuitem" data-lang="en"><span class="language-flag flag-us" aria-hidden="true"></span> English</button>
-          <button type="button" role="menuitem" data-lang="es"><span class="language-flag flag-ar" aria-hidden="true"></span> Español</button>
-          <button type="button" role="menuitem" data-lang="pt"><span class="language-flag flag-br" aria-hidden="true"></span> Português</button>
-        </div>
+      <div class="language-switch" role="group" aria-label="Language">
+        <button type="button" data-lang="en">EN</button>
+        <button type="button" data-lang="es">ES</button>
+        <button type="button" data-lang="pt">PT</button>
       </div>
     </nav>
   </header>
@@ -48,8 +44,8 @@
     <section class="hero section-pad">
       <div class="container hero-grid">
         <div class="hero-copy" data-reveal>
-          <p class="eyebrow" data-i18n="heroEyebrow">Software Engineering Student & Web Developer</p>
-          <h1 data-i18n="heroTitle">Montserrat Porras</h1>
+          <p class="eyebrow" data-i18n="heroEyebrow">Systems Analyst & Web Developer</p>
+          <h1>Montserrat Porras</h1>
           <p class="hero-text" data-i18n="heroText">I build thoughtful digital experiences with clean interfaces, reliable code, and a strong focus on turning ideas into useful products.</p>
           <div class="hero-actions" aria-label="Main actions">
             <a class="btn btn-primary" href="assets/documents/cv-montserrat-porras.pdf" download>
@@ -65,9 +61,8 @@
 
         <div class="hero-media" data-reveal>
           <div class="profile-frame">
-            <div class="profile-crop">
-              <img src="assets/images/profile-montserrat.png" alt="Portrait of Montserrat Porras" class="profile-image">
-            </div>
+            <div class="window-bar" aria-hidden="true"><i></i><i></i><i></i><span>montserrat.dev</span></div>
+            <img src="assets/images/profile-montserrat-black.jpg" alt="Portrait of Montserrat Porras" class="profile-image">
           </div>
         </div>
       </div>
@@ -77,15 +72,15 @@
       <div class="container split-layout">
         <div data-reveal>
           <p class="section-kicker" data-i18n="aboutKicker">About me</p>
-          <h2 data-i18n="aboutTitle">Focused on useful, polished and scalable web solutions.</h2>
+          <h2 data-i18n="aboutTitle">Systems analyst automating with AI, heading into cybersecurity.</h2>
         </div>
-        <div class="about-panel" data-reveal>
-          <p data-i18n="aboutText">I am a Software Engineering student and web developer from Argentina. I enjoy combining technical thinking with visual care to create responsive websites, practical workflows, and digital experiences that feel clear, modern, and easy to use.</p>
-          <div class="quick-facts" aria-label="Professional highlights">
-            <span><i class="fa-solid fa-code" aria-hidden="true"></i><span data-i18n="factFrontend">Frontend development</span></span>
-            <span><i class="fa-solid fa-server" aria-hidden="true"></i><span data-i18n="factBackend">Backend foundations</span></span>
-            <span><i class="fa-solid fa-database" aria-hidden="true"></i><span data-i18n="factData">Data-driven projects</span></span>
-          </div>
+        <div data-reveal>
+          <p class="about-text" data-i18n="aboutText">I am a systems analyst and web developer from Argentina. I focus on automating tasks and processes with AI, so that repetitive work takes less time. My goal is to specialize in cybersecurity and build solutions that are not only useful, but also secure.</p>
+          <ul class="quick-facts">
+            <li><i class="fa-solid fa-code" aria-hidden="true"></i><span data-i18n="factFrontend">Web development</span></li>
+            <li><i class="fa-solid fa-robot" aria-hidden="true"></i><span data-i18n="factBackend">Automation with AI</span></li>
+            <li><i class="fa-solid fa-shield-halved" aria-hidden="true"></i><span data-i18n="factData">Goal: cybersecurity</span></li>
+          </ul>
         </div>
       </div>
     </section>
@@ -95,59 +90,79 @@
         <div class="section-heading" data-reveal>
           <p class="section-kicker" data-i18n="techKicker">Technology stack</p>
           <h2 data-i18n="techTitle">Tools I use to build digital products.</h2>
-          <p data-i18n="techText">Organized by area, with a consistent visual system ready to grow.</p>
+          <p data-i18n="techText">What I work with, from interface to database.</p>
         </div>
 
         <div class="tech-categories">
           <article class="tech-group" data-reveal>
             <h3 data-i18n="groupLanguages">Programming Languages</h3>
-            <div class="tech-grid">
-              <div class="tech-card" style="--brand:#f7df1e"><i class="devicon-javascript-plain colored"></i><span>JavaScript</span></div>
-              <div class="tech-card" style="--brand:#3776ab"><i class="devicon-python-plain colored"></i><span>Python</span></div>
-              <div class="tech-card" style="--brand:#6cc4ff"><i class="devicon-azuresqldatabase-plain colored"></i><span>SQL</span></div>
-            </div>
+            <ul class="tech-list">
+              <li><i style="color:#b59f00" aria-hidden="true" class="devicon-javascript-plain"></i><span>JavaScript</span></li>
+              <li><i style="color:#3b93e0" aria-hidden="true" class="devicon-typescript-plain"></i><span>TypeScript</span></li>
+              <li><i style="color:#3776ab" aria-hidden="true" class="devicon-python-plain"></i><span>Python</span></li>
+              <li><i style="color:#e76f00" aria-hidden="true" class="devicon-java-plain"></i><span>Java</span></li>
+            </ul>
           </article>
 
           <article class="tech-group" data-reveal>
             <h3>Frontend</h3>
-            <div class="tech-grid">
-              <div class="tech-card" style="--brand:#e34f26"><i class="devicon-html5-plain colored"></i><span>HTML5</span></div>
-              <div class="tech-card" style="--brand:#1572b6"><i class="devicon-css3-plain colored"></i><span>CSS3</span></div>
-              <div class="tech-card" style="--brand:#61dafb"><i class="devicon-react-original colored"></i><span>React</span></div>
-              <div class="tech-card" style="--brand:#6f42c1"><i class="devicon-axios-plain colored"></i><span>Axios</span></div>
-            </div>
+            <ul class="tech-list">
+              <li><i style="color:#e34f26" aria-hidden="true" class="devicon-html5-plain"></i><span>HTML5</span></li>
+              <li><i style="color:#1572b6" aria-hidden="true" class="devicon-css3-plain"></i><span>CSS3</span></li>
+              <li><i style="color:#0891b2" aria-hidden="true" class="devicon-react-original"></i><span>React</span></li>
+              <li><i style="color:#ffffff" aria-hidden="true" class="devicon-nextjs-plain"></i><span>Next.js</span></li>
+              <li><i style="color:#a78bfa" aria-hidden="true" class="devicon-vitejs-plain"></i><span>Vite</span></li>
+              <li><i style="color:#38bdf8" aria-hidden="true" class="devicon-tailwindcss-original"></i><span>Tailwind CSS</span></li>
+              <li><i style="color:#6f42c1" aria-hidden="true" class="devicon-axios-plain"></i><span>Axios</span></li>
+            </ul>
           </article>
 
           <article class="tech-group" data-reveal>
             <h3>Backend</h3>
-            <div class="tech-grid">
-              <div class="tech-card" style="--brand:#68a063"><i class="devicon-nodejs-plain colored"></i><span>Node.js</span></div>
-              <div class="tech-card" style="--brand:#ffffff"><i class="devicon-express-original"></i><span>Express.js</span></div>
-            </div>
+            <ul class="tech-list">
+              <li><i style="color:#68a063" aria-hidden="true" class="devicon-nodejs-plain"></i><span>Node.js</span></li>
+              <li><i style="color:#ffffff" aria-hidden="true" class="devicon-express-original"></i><span>Express.js</span></li>
+              <li><i style="color:#e0234e" aria-hidden="true" class="devicon-nestjs-plain"></i><span>NestJS</span></li>
+              <li><i style="color:#3ecf8e" aria-hidden="true" class="devicon-supabase-plain"></i><span>Supabase</span></li>
+            </ul>
           </article>
 
           <article class="tech-group" data-reveal>
-            <h3>Database</h3>
-            <div class="tech-grid">
-              <div class="tech-card" style="--brand:#cc2927"><i class="devicon-microsoftsqlserver-plain colored"></i><span>SQL Server</span></div>
-              <div class="tech-card" style="--brand:#003b57"><i class="devicon-sqlite-plain colored"></i><span>SQLite</span></div>
-            </div>
+            <h3 data-i18n="groupDatabase">Database</h3>
+            <ul class="tech-list">
+              <li><i style="color:#cc2927" aria-hidden="true" class="devicon-microsoftsqlserver-plain"></i><span>SQL Server</span></li>
+              <li><i style="color:#6ea8dc" aria-hidden="true" class="devicon-postgresql-plain"></i><span>PostgreSQL</span></li>
+              <li><i style="color:#4aa8d8" aria-hidden="true" class="devicon-sqlite-plain"></i><span>SQLite</span></li>
+              <li><i style="color:#ffffff" aria-hidden="true" class="devicon-prisma-original"></i><span>Prisma</span></li>
+            </ul>
+          </article>
+
+          <article class="tech-group" data-reveal>
+            <h3 data-i18n="groupAI">AI tools</h3>
+            <ul class="tech-list">
+              <li><svg style="color:#ffffff" aria-hidden="true" class="tech-icon" viewBox="0 0 24 24"><path d="M22.2819 9.8211a5.9847 5.9847 0 0 0-.5157-4.9108 6.0462 6.0462 0 0 0-6.5098-2.9A6.0651 6.0651 0 0 0 4.9807 4.1818a5.9847 5.9847 0 0 0-3.9977 2.9 6.0462 6.0462 0 0 0 .7427 7.0966 5.98 5.98 0 0 0 .511 4.9107 6.051 6.051 0 0 0 6.5146 2.9001A5.9847 5.9847 0 0 0 13.2599 24a6.0557 6.0557 0 0 0 5.7718-4.2058 5.9894 5.9894 0 0 0 3.9977-2.9001 6.0557 6.0557 0 0 0-.7475-7.0729zm-9.022 12.6081a4.4755 4.4755 0 0 1-2.8764-1.0408l.1419-.0804 4.7783-2.7582a.7948.7948 0 0 0 .3927-.6813v-6.7369l2.02 1.1686a.071.071 0 0 1 .038.052v5.5826a4.504 4.504 0 0 1-4.4945 4.4944zm-9.6607-4.1254a4.4708 4.4708 0 0 1-.5346-3.0137l.142.0852 4.783 2.7582a.7712.7712 0 0 0 .7806 0l5.8428-3.3685v2.3324a.0804.0804 0 0 1-.0332.0615L9.74 19.9502a4.4992 4.4992 0 0 1-6.1408-1.6464zM2.3408 7.8956a4.485 4.485 0 0 1 2.3655-1.9728V11.6a.7664.7664 0 0 0 .3879.6765l5.8144 3.3543-2.0201 1.1685a.0757.0757 0 0 1-.071 0l-4.8303-2.7865A4.504 4.504 0 0 1 2.3408 7.872zm16.5963 3.8558L13.1038 8.364 15.1192 7.2a.0757.0757 0 0 1 .071 0l4.8303 2.7913a4.4944 4.4944 0 0 1-.6765 8.1042v-5.6772a.79.79 0 0 0-.407-.667zm2.0107-3.0231l-.142-.0852-4.7735-2.7818a.7759.7759 0 0 0-.7854 0L9.409 9.2297V6.8974a.0662.0662 0 0 1 .0284-.0615l4.8303-2.7866a4.4992 4.4992 0 0 1 6.6802 4.66zM8.3065 12.863l-2.02-1.1638a.0804.0804 0 0 1-.038-.0567V6.0742a4.4992 4.4992 0 0 1 7.3757-3.4537l-.142.0805L8.704 5.459a.7948.7948 0 0 0-.3927.6813zm1.0976-2.3654l2.602-1.4998 2.6069 1.4998v2.9994l-2.5974 1.4997-2.6067-1.4997Z"/></svg><span>ChatGPT</span></li>
+              <li><svg style="color:#ffffff" aria-hidden="true" class="tech-icon" viewBox="0 0 24 24"><path d="M23.922 16.997C23.061 18.492 18.063 22.02 12 22.02 5.937 22.02.939 18.492.078 16.997A.641.641 0 0 1 0 16.741v-2.869a.883.883 0 0 1 .053-.22c.372-.935 1.347-2.292 2.605-2.656.167-.429.414-1.055.644-1.517a10.098 10.098 0 0 1-.052-1.086c0-1.331.282-2.499 1.132-3.368.397-.406.89-.717 1.474-.952C7.255 2.937 9.248 1.98 11.978 1.98c2.731 0 4.767.957 6.166 2.093.584.235 1.077.546 1.474.952.85.869 1.132 2.037 1.132 3.368 0 .368-.014.733-.052 1.086.23.462.477 1.088.644 1.517 1.258.364 2.233 1.721 2.605 2.656a.841.841 0 0 1 .053.22v2.869a.641.641 0 0 1-.078.256Zm-11.75-5.992h-.344a4.359 4.359 0 0 1-.355.508c-.77.947-1.918 1.492-3.508 1.492-1.725 0-2.989-.359-3.782-1.259a2.137 2.137 0 0 1-.085-.104L4 11.746v6.585c1.435.779 4.514 2.179 8 2.179 3.486 0 6.565-1.4 8-2.179v-6.585l-.098-.104s-.033.045-.085.104c-.793.9-2.057 1.259-3.782 1.259-1.59 0-2.738-.545-3.508-1.492a4.359 4.359 0 0 1-.355-.508Zm2.328 3.25c.549 0 1 .451 1 1v2c0 .549-.451 1-1 1-.549 0-1-.451-1-1v-2c0-.549.451-1 1-1Zm-5 0c.549 0 1 .451 1 1v2c0 .549-.451 1-1 1-.549 0-1-.451-1-1v-2c0-.549.451-1 1-1Zm3.313-6.185c.136 1.057.403 1.913.878 2.497.442.544 1.134.938 2.344.938 1.573 0 2.292-.337 2.657-.751.384-.435.558-1.15.558-2.361 0-1.14-.243-1.847-.705-2.319-.477-.488-1.319-.862-2.824-1.025-1.487-.161-2.192.138-2.533.529-.269.307-.437.808-.438 1.578v.021c0 .265.021.562.063.893Zm-1.626 0c.042-.331.063-.628.063-.894v-.02c-.001-.77-.169-1.271-.438-1.578-.341-.391-1.046-.69-2.533-.529-1.505.163-2.347.537-2.824 1.025-.462.472-.705 1.179-.705 2.319 0 1.211.175 1.926.558 2.361.365.414 1.084.751 2.657.751 1.21 0 1.902-.394 2.344-.938.475-.584.742-1.44.878-2.497Z"/></svg><span>Copilot</span></li>
+              <li><svg style="color:#8e75b2" aria-hidden="true" class="tech-icon" viewBox="0 0 24 24"><path d="M11.04 19.32Q12 21.51 12 24q0-2.49.93-4.68.96-2.19 2.58-3.81t3.81-2.55Q21.51 12 24 12q-2.49 0-4.68-.93a12.3 12.3 0 0 1-3.81-2.58 12.3 12.3 0 0 1-2.58-3.81Q12 2.49 12 0q0 2.49-.96 4.68-.93 2.19-2.55 3.81a12.3 12.3 0 0 1-3.81 2.58Q2.49 12 0 12q2.49 0 4.68.96 2.19.93 3.81 2.55t2.55 3.81"/></svg><span>Gemini</span></li>
+              <li><svg style="color:#d97757" aria-hidden="true" class="tech-icon" viewBox="0 0 24 24"><path d="m4.7144 15.9555 4.7174-2.6471.079-.2307-.079-.1275h-.2307l-.7893-.0486-2.6956-.0729-2.3375-.0971-2.2646-.1214-.5707-.1215-.5343-.7042.0546-.3522.4797-.3218.686.0608 1.5179.1032 2.2767.1578 1.6514.0972 2.4468.255h.3886l.0546-.1579-.1336-.0971-.1032-.0972L6.973 9.8356l-2.55-1.6879-1.3356-.9714-.7225-.4918-.3643-.4614-.1578-1.0078.6557-.7225.8803.0607.2246.0607.8925.686 1.9064 1.4754 2.4893 1.8336.3643.3035.1457-.1032.0182-.0728-.164-.2733-1.3539-2.4467-1.445-2.4893-.6435-1.032-.17-.6194c-.0607-.255-.1032-.4674-.1032-.7285L6.287.1335 6.6997 0l.9957.1336.419.3642.6192 1.4147 1.0018 2.2282 1.5543 3.0296.4553.8985.2429.8318.091.255h.1579v-.1457l.1275-1.706.2368-2.0947.2307-2.6957.0789-.7589.3764-.9107.7468-.4918.5828.2793.4797.686-.0668.4433-.2853 1.8517-.5586 2.9021-.3643 1.9429h.2125l.2429-.2429.9835-1.3053 1.6514-2.0643.7286-.8196.85-.9046.5464-.4311h1.0321l.759 1.1293-.34 1.1657-1.0625 1.3478-.8804 1.1414-1.2628 1.7-.7893 1.36.0729.1093.1882-.0183 2.8535-.607 1.5421-.2794 1.8396-.3157.8318.3886.091.3946-.3278.8075-1.967.4857-2.3072.4614-3.4364.8136-.0425.0304.0486.0607 1.5482.1457.6618.0364h1.621l3.0175.2247.7892.522.4736.6376-.079.4857-1.2142.6193-1.6393-.3886-3.825-.9107-1.3113-.3279h-.1822v.1093l1.0929 1.0686 2.0035 1.8092 2.5075 2.3314.1275.5768-.3218.4554-.34-.0486-2.2039-1.6575-.85-.7468-1.9246-1.621h-.1275v.17l.4432.6496 2.3436 3.5214.1214 1.0807-.17.3521-.6071.2125-.6679-.1214-1.3721-1.9246L14.38 17.959l-1.1414-1.9428-.1397.079-.674 7.2552-.3156.3703-.7286.2793-.6071-.4614-.3218-.7468.3218-1.4753.3886-1.9246.3157-1.53.2853-1.9004.17-.6314-.0121-.0425-.1397.0182-1.4328 1.9672-2.1796 2.9446-1.7243 1.8456-.4128.164-.7164-.3704.0667-.6618.4008-.5889 2.386-3.0357 1.4389-1.882.929-1.0868-.0062-.1579h-.0546l-6.3385 4.1164-1.1293.1457-.4857-.4554.0608-.7467.2307-.2429 1.9064-1.3114Z"/></svg><span>Claude</span></li>
+            </ul>
           </article>
 
           <article class="tech-group" data-reveal>
             <h3 data-i18n="groupOther">Other Technologies</h3>
-            <div class="tech-grid tech-grid-wide">
-              <div class="tech-card" style="--brand:#f05032"><i class="devicon-git-plain colored"></i><span>Git</span></div>
-              <div class="tech-card" style="--brand:#5c2d91"><i class="devicon-visualstudio-plain colored"></i><span>Visual Studio</span></div>
-              <div class="tech-card" style="--brand:#d83b01"><i class="fa-brands fa-microsoft"></i><span>Microsoft Office</span></div>
-              <div class="tech-card" style="--brand:#2496ed"><i class="devicon-docker-plain colored"></i><span>Docker</span></div>
-              <div class="tech-card" style="--brand:#a970ff"><i class="fa-solid fa-people-group"></i><span>Scrum / Agile</span></div>
-              <div class="tech-card" style="--brand:#ff9a00"><i class="devicon-illustrator-plain colored"></i><span>Illustrator</span></div>
-              <div class="tech-card" style="--brand:#31a8ff"><i class="devicon-photoshop-plain colored"></i><span>Photoshop</span></div>
-              <div class="tech-card" style="--brand:#31a8ff"><span class="tech-monogram">Lr</span><span>Lightroom</span></div>
-              <div class="tech-card" style="--brand:#38d9c8"><i class="fa-solid fa-shield-halved"></i><span data-i18n="techCybersecurity">Cybersecurity</span></div>
-              <div class="tech-card" style="--brand:#ffcb6b"><i class="fa-solid fa-brain"></i><span data-i18n="techAI">AI</span></div>
-            </div>
+            <ul class="tech-list">
+              <li><i style="color:#f05032" aria-hidden="true" class="devicon-git-plain"></i><span>Git</span></li>
+              <li><i style="color:#4c9aff" aria-hidden="true" class="devicon-jira-plain"></i><span>Jira</span></li>
+              <li><i style="color:#a77be0" aria-hidden="true" class="devicon-visualstudio-plain"></i><span>Visual Studio</span></li>
+              <li><i style="color:#d83b01" aria-hidden="true" class="fa-brands fa-microsoft"></i><span>Microsoft Office</span></li>
+              <li><i style="color:#2496ed" aria-hidden="true" class="devicon-docker-plain"></i><span>Docker</span></li>
+              <li><i style="color:#2088ff" aria-hidden="true" class="devicon-githubactions-plain"></i><span>GitHub Actions</span></li>
+              <li><i style="color:#ff9900" aria-hidden="true" class="devicon-amazonwebservices-plain-wordmark"></i><span>AWS</span></li>
+              <li><i style="color:#ffffff" aria-hidden="true" class="devicon-vercel-original"></i><span>Vercel</span></li>
+              <li><i style="color:#6b3fd4" aria-hidden="true" class="fa-solid fa-people-group"></i><span>Scrum / Agile</span></li>
+              <li><i style="color:#c26a00" aria-hidden="true" class="devicon-illustrator-plain"></i><span>Illustrator</span></li>
+              <li><i style="color:#1473e6" aria-hidden="true" class="devicon-photoshop-plain"></i><span>Photoshop</span></li>
+              <li><i style="color:#1473e6" aria-hidden="true" class="fa-solid fa-camera"></i><span>Lightroom</span></li>
+            </ul>
           </article>
         </div>
       </div>
@@ -163,29 +178,108 @@
 
         <div class="projects-grid">
           <article class="project-card" data-reveal>
-            <a class="project-image" href="https://montseporras.github.io/El-Pana/" target="_blank" rel="noopener noreferrer" aria-label="Open El Pana Arepas website">
-              <img src="assets/images/project-el-pana.png" alt="Screenshot of El Pana Arepas website" loading="lazy">
-            </a>
+            <div class="project-image">
+              <img src="assets/images/project-a-un-click.png" alt="Screenshot of the A un click directory home page" loading="lazy">
+            </div>
             <div class="project-content">
               <div>
-                <p class="project-type" data-i18n="projectType">Online ordering website</p>
-                <h3 data-i18n="projectName">El Pana Arepas</h3>
-                <p data-i18n="projectDescription">Online ordering website for a local arepas business, featuring product customization, real-time price calculation, and automatic order submission via WhatsApp.</p>
+                <p class="project-type"><span data-i18n="project2Type">Full-stack web directory</span> <span class="badge" data-i18n="inDev">In development</span></p>
+                <h3>A un click</h3>
+                <p data-i18n="project2Description">Directory of local shops and services in Córdoba, with typo-tolerant search, a geolocated map and news. Includes a portal for business owners and an admin panel.</p>
               </div>
               <div class="project-tech" aria-label="Technologies used">
-                <span>HTML5</span>
-                <span>CSS3</span>
-                <span>JavaScript</span>
+                <i class="devicon-nextjs-plain" role="img" aria-label="Next.js" title="Next.js"></i>
+                <i class="devicon-react-original" role="img" aria-label="React" title="React"></i>
+                <i class="devicon-typescript-plain" role="img" aria-label="TypeScript" title="TypeScript"></i>
+                <i class="devicon-nestjs-plain" role="img" aria-label="NestJS" title="NestJS"></i>
+                <i class="devicon-prisma-original" role="img" aria-label="Prisma" title="Prisma"></i>
+                <i class="devicon-postgresql-plain" role="img" aria-label="PostgreSQL + PostGIS" title="PostgreSQL + PostGIS"></i>
+                <i class="devicon-docker-plain" role="img" aria-label="Docker" title="Docker"></i>
               </div>
-              <div class="project-actions">
-                <a class="btn btn-primary btn-small" href="https://montseporras.github.io/El-Pana/" target="_blank" rel="noopener noreferrer">
-                  <i class="fa-solid fa-up-right-from-square" aria-hidden="true"></i>
-                  <span data-i18n="viewProject">View Project</span>
-                </a>
-                <a class="btn btn-secondary btn-small is-disabled" aria-disabled="true" tabindex="-1">
-                  <i class="fa-brands fa-github" aria-hidden="true"></i>
-                  <span data-i18n="githubSoon">GitHub soon</span>
-                </a>
+            </div>
+          </article>
+
+          <article class="project-card" data-reveal>
+            <div class="project-image">
+              <img src="assets/images/project-castro-torneria.png" alt="Screenshot of the Castro Tornería management system login screen" loading="lazy">
+            </div>
+            <div class="project-content">
+              <div>
+                <p class="project-type"><span data-i18n="project4Type">Management system</span> <span class="badge" data-i18n="inDev">In development</span></p>
+                <h3>Castro Tornería</h3>
+                <p data-i18n="project4Description">Management system for an industrial machine shop: quotes, work orders and actual vs. planned cost tracking. Modular architecture, automated tests and development assisted by AI agents (Claude Code).</p>
+              </div>
+              <div class="project-tech" aria-label="Technologies used">
+                <i class="devicon-nestjs-plain" role="img" aria-label="NestJS" title="NestJS"></i>
+                <i class="devicon-typescript-plain" role="img" aria-label="TypeScript" title="TypeScript"></i>
+                <i class="devicon-prisma-original" role="img" aria-label="Prisma" title="Prisma"></i>
+                <i class="devicon-postgresql-plain" role="img" aria-label="PostgreSQL" title="PostgreSQL"></i>
+                <i class="devicon-react-original" role="img" aria-label="React" title="React"></i>
+                <i class="devicon-docker-plain" role="img" aria-label="Docker" title="Docker"></i>
+                <i class="devicon-githubactions-plain" role="img" aria-label="GitHub Actions" title="GitHub Actions"></i>
+                <i class="devicon-python-plain" role="img" aria-label="Python" title="Python"></i>
+              </div>
+            </div>
+          </article>
+
+          <article class="project-card" data-reveal>
+            <div class="project-image">
+              <img src="assets/images/project-la-vitto.png" alt="Screenshot of the La Vitto website home page" loading="lazy">
+            </div>
+            <div class="project-content">
+              <div>
+                <p class="project-type"><span data-i18n="project5Type">Loyalty platform</span><time class="project-date" data-i18n="dateVitto">Dec 2026</time></p>
+                <h3>Vitto Club</h3>
+                <p data-i18n="project5Description">Loyalty platform for La Vitto restaurant: purchases earn points, with levels, monthly missions and reward redemption, and separate panels for customers, cashiers and admins. Team project at UTN FRC.</p>
+              </div>
+              <div class="project-tech" aria-label="Technologies used">
+                <i class="devicon-nestjs-plain" role="img" aria-label="NestJS" title="NestJS"></i>
+                <i class="devicon-typescript-plain" role="img" aria-label="TypeScript" title="TypeScript"></i>
+                <i class="devicon-prisma-original" role="img" aria-label="Prisma" title="Prisma"></i>
+                <i class="devicon-postgresql-plain" role="img" aria-label="PostgreSQL" title="PostgreSQL"></i>
+                <i class="devicon-react-original" role="img" aria-label="React" title="React"></i>
+                <i class="devicon-tailwindcss-original" role="img" aria-label="Tailwind CSS" title="Tailwind CSS"></i>
+                <i class="devicon-githubactions-plain" role="img" aria-label="GitHub Actions" title="GitHub Actions"></i>
+                <i class="devicon-vercel-original" role="img" aria-label="Vercel" title="Vercel"></i>
+              </div>
+            </div>
+          </article>
+
+          <article class="project-card" data-reveal>
+            <div class="project-image">
+              <img src="assets/images/project-francis-salazar.png" alt="Screenshot of the Francis Salazar website home page" loading="lazy">
+            </div>
+            <div class="project-content">
+              <div>
+                <p class="project-type"><span data-i18n="project3Type">Website + custom CMS</span><time class="project-date" data-i18n="dateFS">Jun 2026</time></p>
+                <h3>FS</h3>
+                <p data-i18n="project3Description">Website for a coaching brand with a custom CMS: the owner manages services, downloadable resources, FAQ, media and SEO from an admin panel, without touching code.</p>
+              </div>
+              <div class="project-tech" aria-label="Technologies used">
+                <i class="devicon-nextjs-plain" role="img" aria-label="Next.js" title="Next.js"></i>
+                <i class="devicon-react-original" role="img" aria-label="React" title="React"></i>
+                <i class="devicon-typescript-plain" role="img" aria-label="TypeScript" title="TypeScript"></i>
+                <i class="devicon-tailwindcss-original" role="img" aria-label="Tailwind CSS" title="Tailwind CSS"></i>
+                <i class="devicon-supabase-plain" role="img" aria-label="Supabase" title="Supabase"></i>
+              </div>
+            </div>
+          </article>
+
+          <article class="project-card" data-reveal>
+            <div class="project-image">
+              <img src="assets/images/project-el-pana-new.png" alt="Screenshot of the El Pana website home page" loading="lazy">
+            </div>
+            <div class="project-content">
+              <div>
+                <p class="project-type"><span data-i18n="projectType">Full-stack ordering app</span><time class="project-date" data-i18n="datePana">Dec 2025</time></p>
+                <h3 data-i18n="projectName">El Pana</h3>
+                <p data-i18n="projectDescription">Full-stack ordering app for a food business: catalog, cart, delivery cost by neighborhood or distance on a map, orders sent via WhatsApp, and an admin panel to manage products and orders.</p>
+              </div>
+              <div class="project-tech" aria-label="Technologies used">
+                <i class="devicon-react-original" role="img" aria-label="React" title="React"></i>
+                <i class="devicon-vitejs-plain" role="img" aria-label="Vite" title="Vite"></i>
+                <i class="devicon-nodejs-plain" role="img" aria-label="Node.js" title="Node.js"></i>
+                <i class="devicon-express-original" role="img" aria-label="Express" title="Express"></i>
               </div>
             </div>
           </article>
@@ -199,14 +293,12 @@
     </section>
 
     <section id="contact" class="contact section-pad">
-      <div class="container contact-panel" data-reveal>
-        <div>
+      <div class="container" data-reveal>
           <p class="section-kicker" data-i18n="contactKicker">Contact</p>
           <h2 data-i18n="contactTitle">Let's turn ideas into impact.</h2>
-          <p data-i18n="contactText">I do not just build IT solutions; I craft experiences that matter. From Argentina, I collaborate across borders, transforming challenges into meaningful digital work.</p>
-        </div>
+          <p class="contact-text" data-i18n="contactText">I do not just build IT solutions; I craft experiences that matter. From Argentina, I collaborate across borders, transforming challenges into meaningful digital work.</p>
         <div class="contact-actions">
-          <a class="btn btn-primary" href="mailto:montseporrasss@gmail.com">
+          <a class="btn btn-primary" href="mailto:montseporrasss4@gmail.com">
             <i class="fa-solid fa-envelope" aria-hidden="true"></i>
             <span data-i18n="emailMe">Email me</span>
           </a>
@@ -231,6 +323,8 @@
   </footer>
 
   <script src="js/main.js"></script>
+  <script src="js/background.js"></script>
+  <script src="js/typing.js"></script>
 </body>
 </html>
 

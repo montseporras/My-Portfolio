@@ -636,6 +636,11 @@ h1.is-typing::after {
   white-space: nowrap;
 }
 
+.badge-team {
+  border-color: var(--accent);
+  color: var(--accent);
+}
+
 .project-type {
   display: flex;
   flex-wrap: wrap;

@@ -2,7 +2,7 @@
 
 🇬🇧 English · [🇦🇷 Español](README.es.md)
 
-Personal portfolio of **Montserrat Porras**, systems analyst and web developer from Córdoba, Argentina. I build full-stack web products, I focus on automating processes with AI, and my goal is to specialize in **cybersecurity**.
+Personal portfolio of **Montserrat Porras**, systems analyst and web developer based in New Zealand. I build full-stack web products, I focus on automating processes with AI, and my goal is to specialize in **cybersecurity**.
 
 ![Portfolio preview](docs/preview.webp)
 

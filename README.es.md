@@ -2,7 +2,7 @@
 
 [🇬🇧 English](README.md) · 🇦🇷 Español
 
-Portafolio personal de **Montserrat Porras**, analista en sistemas y desarrolladora web de Córdoba, Argentina. Construyo productos web full-stack, me enfoco en automatizar procesos con IA y mi objetivo es especializarme en **ciberseguridad**.
+Portafolio personal de **Montserrat Porras**, analista en sistemas y desarrolladora web radicada en Nueva Zelanda. Construyo productos web full-stack, me enfoco en automatizar procesos con IA y mi objetivo es especializarme en **ciberseguridad**.
 
 ![Vista previa del portafolio](docs/preview.webp)
 
